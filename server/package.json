@@ -23,7 +23,7 @@
     "express": "^4.19.2",
     "marked": "^18.2.0",
     "sql.js": "^1.16.0",
-    "ws": "^8.22.2"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "d3-contour": "^4.0.3",
