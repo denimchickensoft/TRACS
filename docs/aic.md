@@ -31,6 +31,7 @@ Type anywhere in the AIC window (outside a text field), then press **Enter** to 
 | Command | Effect |
 |---|---|
 | `.center` | Re-center on bullseye |
+| `.zoomcursor` | Toggle mouse-wheel zoom around the cursor. Off by default (zoom around the centre). The setting is saved between sessions. |
 | `.center <brg> <rng>` | Center at a magnetic bearing/range (NM, or km under `.metric`) from bullseye |
 | `.center <fixname>` | Center on a named nav fix |
 | `.center` + click | Center on the clicked point |

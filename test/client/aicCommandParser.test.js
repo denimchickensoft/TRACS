@@ -13,6 +13,11 @@ describe('AIC parseCommand', () => {
     expect(idOf('.imperial')).toBe('IMPERIAL_UNITS')
   })
 
+  test('.zoomcursor toggles cursor-centred wheel zoom', () => {
+    expect(idOf('.ZOOMCURSOR')).toBe('ZOOM_CURSOR')
+    expect(idOf('.zoomcursor extra')).toBe(null)
+  })
+
   test('.center: bullseye, bearing/range, then fix as the catch-all', () => {
     expect(idOf('.center')).toBe('CENTER_BULLSEYE')
     expect(parseCommand('.center 270 45.5')).toMatchObject({ command: { id: 'CENTER_BRG_RNG' }, captures: { brg: '270', rng: '45.5' } })

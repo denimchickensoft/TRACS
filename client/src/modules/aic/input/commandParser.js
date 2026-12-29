@@ -19,6 +19,7 @@
  */
 
 const COMMANDS = [
+  { id: 'ZOOM_CURSOR',      pattern: /^\.zoomcursor$/ },
   { id: 'CENTER_BULLSEYE',  pattern: /^\.center$/ },
   { id: 'CENTER_BRG_RNG',   pattern: /^\.center\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/, captures: ['brg', 'rng'] },
   { id: 'CENTER_FIX',       pattern: /^\.center\s+(.+)$/, captures: ['fix'] },
