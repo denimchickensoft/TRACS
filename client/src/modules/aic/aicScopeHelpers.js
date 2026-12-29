@@ -2,6 +2,27 @@
 import { isOnGround } from '../../utils/visibleUnits.js'
 import { gridBearingRangeNm, toMagneticFromTrue } from '../../utils/bearing.js'
 import { distFromNm, formatAltThousands } from '../../utils/units.js'
+import { canvasToLatLng, latLngToCanvas, rangeToPixelsPerNm } from '../../utils/projection.js'
+import { computeMagvar } from '../../utils/magvar.js'
+
+export function zoomAtCursor(view, x, y, rangeNm, missionDate) {
+  const { width, height } = view
+  if (rangeNm === view.rangeNm || (x === width / 2 && y === height / 2)) return { rangeNm }
+
+  const anchor = canvasToLatLng(x, y, view)
+  const next = { ...view, rangeNm, pixelsPerNm: rangeToPixelsPerNm(rangeNm, width, height) }
+  // Moving the centre also rotates the display. Correct the residual pixel
+  // offset at the new rotation instead of letting it accumulate across ticks.
+  for (let i = 0; i < 4; i++) {
+    const p = latLngToCanvas(anchor.lat, anchor.lng, next)
+    if (Math.hypot(p.x - x, p.y - y) < 0.001) break
+    const center = canvasToLatLng(width / 2 + p.x - x, height / 2 + p.y - y, next)
+    next.centerLat = center.lat
+    next.centerLng = center.lng
+    next.declinationDeg = computeMagvar(center.lat, center.lng, missionDate)
+  }
+  return { rangeNm, centerLat: next.centerLat, centerLng: next.centerLng, centerOverridden: true }
+}
 
 export const CARDINAL_ABBR = {
   NORTH: 'N', NORTHEAST: 'NE', EAST: 'E', SOUTHEAST: 'SE',

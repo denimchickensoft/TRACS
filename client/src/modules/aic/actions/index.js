@@ -72,6 +72,12 @@ function typedDist(raw) {
   return { nm: distToNm(value, sys), value, unit: distUnit(sys) }
 }
 
+export function ZOOM_CURSOR() {
+  const zoomCursor = !getWin()?.zoomCursor
+  updateWin({ zoomCursor })
+  return zoomCursor ? 'CURSOR ZOOM ON' : 'CURSOR ZOOM OFF'
+}
+
 export function CENTER_BULLSEYE() {
   updateWin({ centerOverridden: false })
   return 'CENTERED ON BULLSEYE'
@@ -372,7 +378,7 @@ export function IMPERIAL_UNITS() {
 }
 
 const ACTION_MAP = {
-  METRIC_UNITS, IMPERIAL_UNITS,
+  METRIC_UNITS, IMPERIAL_UNITS, ZOOM_CURSOR,
   CENTER_BULLSEYE, CENTER_BRG_RNG, CENTER_FIX, FIND, RR_TOGGLE, RR_SET, PTL, SYM, FADED,
   THREAT_CLEAR, THREAT_RADIUS, CLEAR_ALL, DECLARATION_RESET, DECLARATION_SET_BULK, AUTO_DECLARE, AUTO_DECLARE_IFF, AUTOTHREAT,
   ROE, ROE_TOGGLE, ASPCOLORS, GEO_TOGGLE, RELIEF_TOGGLE, CENTROID_TOGGLE, AXIS_TOGGLE, PICTURE_TOGGLE,

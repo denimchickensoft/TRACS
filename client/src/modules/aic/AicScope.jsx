@@ -36,7 +36,7 @@ import { noteClick, noteEnter, parseNoteCommand } from '../../components/ScopeNo
 import { isUndoKey, undoFeedback } from '../../utils/removalUndo.js'
 import { dispatch, RR_TOGGLE, PICTURE_TOGGLE, BEC_TOGGLE } from './actions/index.js'
 import './AicScope.css'
-import { CARDINAL_ABBR, abbrGroupName, picFillIns, getAicVisibleUnits, subcardinal, bearingRangeFromBullseye, formatPictureDimensions } from './aicScopeHelpers.js'
+import { CARDINAL_ABBR, abbrGroupName, picFillIns, getAicVisibleUnits, subcardinal, bearingRangeFromBullseye, formatPictureDimensions, zoomAtCursor } from './aicScopeHelpers.js'
 import { COALITION_NUM, trueDeclaration, getVisibleMissiles, speedFlags, findCoalitionBullseye, isOwnSide } from '../../utils/tacticalHelpers.js'
 import { speedFromMs, formatAltThousands, distFromNm } from '../../utils/units.js'
 import { useUnitSystem, getUnitSystem } from '../../store/unitSystem.js'
@@ -47,7 +47,7 @@ const WINDOW_ID = 'aic-main'
 const AIC_WIN_FIELDS = [
   'rangeNm', 'ringSpacingNm', 'ptlSeconds', 'symSize',
   'fadedSeconds', 'threatRadius', 'centerLat', 'centerLng',
-  'centerOverridden', 'aspColorIdx',
+  'centerOverridden', 'aspColorIdx', 'zoomCursor',
 ]
 
 const EMPTY_ARRAY = []
@@ -881,7 +881,14 @@ export default function AicScope() {
     if (dir === null) return
     const step = e.ctrlKey ? 10 : 5
     const next = Math.max(10, Math.min(600, (ws.rangeNm ?? 120) + dir * step))
-    displayStore.updateWindow(WINDOW_ID, { rangeNm: next })
+    if (ws.zoomCursor && viewRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect()
+      const x = e.clientX - rect.left
+      const y = e.clientY - rect.top
+      displayStore.updateWindow(WINDOW_ID, zoomAtCursor(viewRef.current, x, y, next, missionDate))
+    } else {
+      displayStore.updateWindow(WINDOW_ID, { rangeNm: next })
+    }
   }
 
   useEffect(() => {
